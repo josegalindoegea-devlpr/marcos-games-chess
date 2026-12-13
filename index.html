@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRONOS CHESS — Plataforma de Ajedrez</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="wood">
+  <div class="app-shell">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="topbar">
+      <div class="brand" id="btn-brand-home" role="button" tabindex="0" title="Ir al Inicio">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3l3 5h5l-2 5 3 12H7l3-12-2-5h5l3-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M9 28h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="16" cy="14" r="2" fill="currentColor"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">KRONOS</span>
+          <span class="brand-sub">CHESS ENGINE</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-btn active" data-view="home">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3V10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>Inicio</span>
+        </button>
+        <button class="nav-btn" data-view="bots">
+          <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v4M9 11h.01M15 11h.01M9 15h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Arena Bots</span>
+        </button>
+        <button class="nav-btn" data-view="local">
+          <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Duelo 1v1</span>
+        </button>
+        <button class="nav-btn" data-view="play" id="nav-play-btn">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Tablero</span>
+        </button>
+        <button class="nav-btn" data-view="settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Ajustes</span>
+        </button>
+      </nav>
+
+      <div class="topbar-meta">
+        <div class="elo-pill" title="Tu puntuación ELO local">
+          <span class="elo-label">ELO</span>
+          <span class="elo-value" id="header-player-elo">1000</span>
+        </div>
+        <button class="icon-btn" id="btn-sound-toggle" title="Activar o silenciar sonido" aria-label="Sonido">
+          <svg id="icon-sound-on" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 9l-6 6M16 9l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME -->
+    <main class="view active" id="view-home">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow">MOTOR PROPIO · ANÁLISIS DE PUNTOS ESPERADOS · SIN DEPENDENCIAS</span>
+          <h1>Ajedrez clásico, táctica profunda y rivales con alma.</h1>
+          <p>Enfréntate a bots con personalidades únicas —desde el caos romántico de <strong>Crazy Baby</strong> hasta la anomalía táctica de <strong>Gemini (1 ELO)</strong>—, explora más de 80 aperturas oficiales y audita cada jugada con el motor de análisis estricto.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-goto="bots">Elegir Rival Bot</button>
+            <button class="btn btn-secondary btn-lg" data-goto="local">Partida Local 1v1</button>
+            <button class="btn btn-ghost btn-lg hidden" id="btn-resume-game" data-goto="play">Continuar Partida</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-tile">
+            <span class="stat-num" id="home-stat-elo">1000</span>
+            <span class="stat-label">Tu ELO Actual</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num" id="home-stat-games">0</span>
+            <span class="stat-label">Partidas Jugadas</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num" id="home-stat-winrate">0%</span>
+            <span class="stat-label">Victorias</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num" id="home-stat-openings">80+</span>
+            <span class="stat-label">Aperturas ECO</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-grid">
+        <article class="feature-card">
+          <h3>Ocho Personalidades Únicas</h3>
+          <p>Cada bot evalúa el tablero de forma distinta: <strong>Marcos</strong> busca el peor movimiento legal posible, <strong>Crazy Baby</strong> sacrifica al estilo Mikhail Tal y <strong>Gemini</strong> oculta el motor al máximo tras un engañoso 1 de ELO.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Análisis Estricto de Partida</h3>
+          <p>Modelo de Puntos Esperados (0.00 a 1.00) con insignias vectoriales, búsqueda de quiescencia para detectar piezas colgadas, calificación por fases y el modo interactivo <strong>Rebobinar y Redimir</strong>.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Mapa de Control Táctico</h3>
+          <p>Visualiza en tiempo real qué bando domina cada casilla, dónde existe tensión táctica y qué piezas están indefensas directamente sobre el tablero.</p>
+        </article>
+      </section>
+
+      <section class="history-section">
+        <div class="section-head">
+          <h2>Historial Reciente</h2>
+          <button class="btn btn-ghost btn-sm" id="btn-clear-history">Limpiar historial</button>
+        </div>
+        <div class="history-list" id="home-history-list">
+          <p class="muted">Aún no has completado ninguna partida. Elige un rival en la Arena de Bots para comenzar.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: BOT ARENA -->
+    <main class="view" id="view-bots">
+      <div class="view-header">
+        <div>
+          <span class="eyebrow">MODO INDIVIDUAL</span>
+          <h1>Arena de Bots</h1>
+          <p class="muted">Selecciona tu oponente, el color con el que juegas y el control de tiempo.</p>
+        </div>
+      </div>
+
+      <div class="arena-layout">
+        <div class="bot-grid" id="bot-grid"></div>
+
+        <aside class="setup-panel">
+          <div class="selected-bot-preview" id="selected-bot-preview"></div>
+
+          <div class="form-group">
+            <label>Tu Color</label>
+            <div class="segmented" id="bot-color-selector">
+              <button class="seg-btn active" data-color="w">Blancas</button>
+              <button class="seg-btn" data-color="random">Aleatorio</button>
+              <button class="seg-btn" data-color="b">Negras</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Control de Tiempo</label>
+            <div class="segmented" id="bot-time-selector">
+              <button class="seg-btn active" data-time="0">Sin reloj</button>
+              <button class="seg-btn" data-time="180-0">3+0</button>
+              <button class="seg-btn" data-time="300-3">5+3</button>
+              <button class="seg-btn" data-time="600-0">10+0</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" id="btn-start-bot-game">Iniciar Partida</button>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 3: LOCAL 1v1 -->
+    <main class="view" id="view-local">
+      <div class="view-header">
+        <div>
+          <span class="eyebrow">MODO PRESENCIAL</span>
+          <h1>Duelo Local 1v1</h1>
+          <p class="muted">Juega con otra persona en el mismo dispositivo con reloj opcional y análisis completo al finalizar.</p>
+        </div>
+      </div>
+
+      <div class="local-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="local-white-name">Jugador Blancas</label>
+            <input type="text" id="local-white-name" class="text-input" value="Blancas" maxlength="20" />
+          </div>
+          <div class="form-group">
+            <label for="local-black-name">Jugador Negras</label>
+            <input type="text" id="local-black-name" class="text-input" value="Negras" maxlength="20" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Control de Tiempo</label>
+          <div class="segmented" id="local-time-selector">
+            <button class="seg-btn active" data-time="0">Sin reloj</button>
+            <button class="seg-btn" data-time="180-0">3+0</button>
+            <button class="seg-btn" data-time="300-3">5+3</button>
+            <button class="seg-btn" data-time="600-0">10+0</button>
+            <button class="seg-btn" data-time="900-10">15+10</button>
+          </div>
+        </div>
+
+        <div class="form-group checkbox-row">
+          <label class="toggle-label">
+            <input type="checkbox" id="local-auto-flip" />
+            <span>Girar tablero automáticamente al cambiar de turno</span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" id="btn-start-local-game">Comenzar Duelo Local</button>
+      </div>
+    </main>
+
+    <!-- VIEW 4: PLAY & ANALYSIS -->
+    <main class="view" id="view-play">
+      <div class="play-layout">
+        <!-- LEFT: EVAL BAR + BOARD -->
+        <div class="board-column">
+          <!-- TOP PLAYER BAR -->
+          <div class="player-bar" id="top-player-bar">
+            <div class="player-info">
+              <div class="player-avatar" id="top-avatar"></div>
+              <div>
+                <div class="player-name-row">
+                  <span class="player-name" id="top-name">Oponente</span>
+                  <span class="player-elo" id="top-elo"></span>
+                </div>
+                <div class="captured-row" id="top-captured"></div>
+              </div>
+            </div>
+            <div class="clock-box hidden" id="top-clock">10:00</div>
+          </div>
+
+          <!-- BOARD AREA -->
+          <div class="board-stage">
+            <div class="eval-bar-wrap hidden" id="eval-bar-wrap" title="Ventaja estimada">
+              <div class="eval-bar-track">
+                <div class="eval-bar-white" id="eval-bar-white" style="height: 50%"></div>
+              </div>
+              <span class="eval-bar-label" id="eval-bar-label">0.0</span>
+            </div>
+
+            <div class="board-container">
+              <div class="chess-board" id="chess-board"></div>
+              <svg class="board-overlay" id="board-overlay" viewBox="0 0 800 800" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+
+          <!-- BOTTOM PLAYER BAR -->
+          <div class="player-bar" id="bottom-player-bar">
+            <div class="player-info">
+              <div class="player-avatar" id="bottom-avatar"></div>
+              <div>
+                <div class="player-name-row">
+                  <span class="player-name" id="bottom-name">Jugador</span>
+                  <span class="player-elo" id="bottom-elo"></span>
+                </div>
+                <div class="captured-row" id="bottom-captured"></div>
+              </div>
+            </div>
+            <div class="clock-box hidden" id="bottom-clock">10:00</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: SIDEBAR PANEL -->
+        <aside class="side-panel">
+          <!-- STATUS & OPENING -->
+          <div class="panel-card status-card">
+            <div class="status-top">
+              <div class="turn-indicator">
+                <span class="turn-dot" id="turn-dot"></span>
+                <span id="status-text">Turno de Blancas</span>
+              </div>
+              <span class="eco-badge hidden" id="opening-eco"></span>
+            </div>
+            <div class="opening-name" id="opening-name">Posición inicial</div>
+            <div class="bot-chat hidden" id="bot-chat-box">
+              <span class="bot-chat-speaker" id="bot-chat-speaker"></span>
+              <p id="bot-chat-text"></p>
+            </div>
+          </div>
+
+          <!-- QUICK TOOLS -->
+          <div class="panel-card controls-card">
+            <div class="tool-grid">
+              <button class="btn btn-secondary btn-sm" id="btn-undo" title="Deshacer jugada">Deshacer</button>
+              <button class="btn btn-secondary btn-sm" id="btn-hint" title="Sugerir mejor jugada">Pista</button>
+              <button class="btn btn-secondary btn-sm" id="btn-heatmap" title="Mapa de Control Táctico">Mapa Táctico</button>
+              <button class="btn btn-secondary btn-sm" id="btn-flip" title="Girar tablero">Girar</button>
+              <button class="btn btn-secondary btn-sm" id="btn-copy-pgn" title="Copiar PGN">Copiar PGN</button>
+              <button class="btn btn-danger-outline btn-sm" id="btn-resign" title="Rendirse">Rendirse</button>
+            </div>
+            <div class="action-row">
+              <button class="btn btn-primary btn-sm" id="btn-run-analysis">Analizar Partida</button>
+              <button class="btn btn-ghost btn-sm" id="btn-new-rematch">Revancha</button>
+            </div>
+          </div>
+
+          <!-- ANALYSIS PANEL (visible during/after analysis) -->
+          <div class="panel-card analysis-card hidden" id="analysis-card">
+            <div class="analysis-header">
+              <h3>Análisis de Partida</h3>
+              <button class="btn btn-ghost btn-xs" id="btn-open-summary">Ver Resumen</button>
+            </div>
+
+            <div class="progress-wrap hidden" id="analysis-progress-wrap">
+              <div class="progress-track"><div class="progress-fill" id="analysis-progress-fill"></div></div>
+              <span class="progress-label" id="analysis-progress-label">Analizando...</span>
+            </div>
+
+            <div class="analysis-body hidden" id="analysis-body">
+              <div class="accuracy-row">
+                <div class="acc-box">
+                  <span class="acc-side">Blancas</span>
+                  <span class="acc-val" id="acc-white">--%</span>
+                </div>
+                <div class="acc-box">
+                  <span class="acc-side">Negras</span>
+                  <span class="acc-val" id="acc-black">--%</span>
+                </div>
+              </div>
+
+              <div class="graph-wrap">
+                <svg id="eval-graph" viewBox="0 0 320 76" preserveAspectRatio="none"></svg>
+              </div>
+
+              <div class="move-review-box" id="move-review-box">
+                <div class="review-head">
+                  <span class="review-badge" id="review-badge"></span>
+                  <div class="review-titles">
+                    <strong id="review-move-title">Selecciona una jugada</strong>
+                    <span class="muted" id="review-ep-meta"></span>
+                  </div>
+                </div>
+                <p class="review-comment" id="review-comment">Navega por el historial para auditar cada movimiento con el modelo de Puntos Esperados.</p>
+                <div class="review-actions hidden" id="retry-actions">
+                  <button class="btn btn-primary btn-xs" id="btn-retry-move">Reintentar jugada</button>
+                  <button class="btn btn-secondary btn-xs hidden" id="btn-continue-from-retry">Seguir jugando desde aquí</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MOVE LIST -->
+          <div class="panel-card moves-card">
+            <div class="moves-head">
+              <h3>Historial</h3>
+              <div class="nav-arrows">
+                <button class="icon-btn-sm" id="btn-nav-first" title="Inicio">&laquo;</button>
+                <button class="icon-btn-sm" id="btn-nav-prev" title="Anterior">&lsaquo;</button>
+                <button class="icon-btn-sm" id="btn-nav-next" title="Siguiente">&rsaquo;</button>
+                <button class="icon-btn-sm" id="btn-nav-last" title="Final">&raquo;</button>
+              </div>
+            </div>
+            <div class="moves-list" id="moves-list"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 5: SETTINGS -->
+    <main class="view" id="view-settings">
+      <div class="view-header">
+        <div>
+          <span class="eyebrow">PREFERENCIAS</span>
+          <h1>Ajustes</h1>
+          <p class="muted">Personaliza el aspecto del tablero, las ayudas visuales y tus datos locales.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <section class="settings-card">
+          <h3>Tema del Tablero</h3>
+          <div class="theme-picker" id="theme-picker">
+            <button class="theme-option active" data-theme="wood">
+              <span class="swatch swatch-wood"></span>
+              <span>Madera Clásica</span>
+            </button>
+            <button class="theme-option" data-theme="tournament">
+              <span class="swatch swatch-tournament"></span>
+              <span>Torneo Esmeralda</span>
+            </button>
+            <button class="theme-option" data-theme="slate">
+              <span class="swatch swatch-slate"></span>
+              <span>Mármol Pizarra</span>
+            </button>
+            <button class="theme-option" data-theme="obsidian">
+              <span class="swatch swatch-obsidian"></span>
+              <span>Obsidiana</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-card">
+          <h3>Interfaz y Ayudas</h3>
+          <label class="toggle-label">
+            <input type="checkbox" id="set-show-coords" checked />
+            <span>Mostrar coordenadas en el tablero (a-h, 1-8)</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="set-show-legal" checked />
+            <span>Resaltar casillas legales al seleccionar pieza</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="set-sound-enabled" checked />
+            <span>Efectos de sonido sintetizados</span>
+          </label>
+        </section>
+
+        <section class="settings-card">
+          <h3>Perfil y Datos Locales</h3>
+          <p class="muted">Tu puntuación ELO y tu historial de partidas se guardan localmente en este navegador.</p>
+          <div class="settings-actions">
+            <button class="btn btn-danger-outline btn-sm" id="btn-reset-elo">Restablecer ELO a 1000</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: PAWN PROMOTION -->
+  <div class="modal-backdrop hidden" id="modal-promotion">
+    <div class="modal-box modal-sm">
+      <h3>Coronación de Peón</h3>
+      <p class="muted">Elige la pieza en la que deseas transformar tu peón.</p>
+      <div class="promo-grid" id="promo-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: GAME SUMMARY -->
+  <div class="modal-backdrop hidden" id="modal-summary">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">INFORME DE AUDITORÍA</span>
+          <h2>Resumen de la Partida</h2>
+        </div>
+        <button class="icon-btn" id="btn-close-summary" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="summary-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- SCRIPTS (Classic loading for both file:// and GitHub Pages compatibility) -->
+  <script src="js/svg-assets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/openings.js"></script>
+  <script src="js/bots.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
